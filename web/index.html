@@ -225,7 +225,7 @@ else{W.addEventListener("load",arm,false);}
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF9F6">
-<title>龙队持仓跟踪 · 沪深300ETF 穿透率</title>
+<title>知行龙队持仓跟踪 · 沪深300ETF 穿透率</title>
 <!-- Toy SDK（新版详情页必须接入并做安全区适配） -->
 
 <script src="assets/toy-adapter.js"></script>
@@ -290,7 +290,6 @@ else{W.addEventListener("load",arm,false);}
   /* ---------- entrance ---------- */
   .reveal{opacity:0; transform:translateY(14px); transition:opacity .85s cubic-bezier(.22,.8,.24,1), transform .85s cubic-bezier(.22,.8,.24,1);}
   body.is-ready .reveal{opacity:1; transform:none;}
-  body.is-ready .masthead.reveal{transition-delay:.02s;}
   body.is-ready .hero.reveal{transition-delay:.08s;}
   body.is-ready #trend.reveal{transition-delay:.18s;}
   body.is-ready #detail.reveal{transition-delay:.26s;}
@@ -298,23 +297,6 @@ else{W.addEventListener("load",arm,false);}
   body.is-ready #support.reveal{transition-delay:.4s;}
   html.is-static .reveal{opacity:1; transform:none; transition:none;}
   html.is-static .seg-thumb, html.is-static .seg, html.is-static .tooltip{transition:none;}
-
-  /* ---------- masthead ---------- */
-  .masthead{
-    position:relative;
-    display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap;
-    padding:28px 0 15px;
-    border-bottom:1px solid var(--line);
-  }
-  .masthead::before{content:""; position:absolute; left:0; top:0; width:52px; height:3px; background:var(--red); border-radius:0 0 2px 2px;}
-  .mast-brand{display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.14em; color:var(--ink-2); white-space:nowrap;}
-  .brand-mark{width:8px; height:8px; background:var(--red); border-radius:2px; display:inline-block; flex:none;}
-  .brand-cn{font-weight:700; letter-spacing:.22em;}
-  .brand-slash{color:var(--faint); font-family:var(--font-num);}
-  .brand-en{font-family:var(--font-num); letter-spacing:.2em; color:var(--muted); font-size:11px;}
-  .mast-meta{display:flex; align-items:center; gap:12px; font-size:12px; color:var(--muted); letter-spacing:.05em; white-space:nowrap;}
-  .mast-meta b{font-family:var(--font-num); font-weight:600; color:var(--ink); font-size:13px; letter-spacing:.03em; margin-left:2px;}
-  .mast-meta i{width:3px; height:3px; border-radius:50%; background:var(--faint); display:inline-block;}
 
   /* ---------- hero ---------- */
   .hero{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:56px; align-items:center; padding:44px 0 50px;}
@@ -568,56 +550,6 @@ else{W.addEventListener("load",arm,false);}
   .col-mark{width:7px; height:7px; background:var(--red); border-radius:1.5px; display:inline-block;}
   .col-right{color:var(--faint);}
 
-  /* ---------- Toy 三连支持 & 云端偏好 ---------- */
-  .support-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:14px;}
-  .support-card{padding:22px 24px 20px; display:flex; flex-direction:column; gap:14px; min-width:0;}
-  .sc-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
-  .sc-head h3{margin:0; font-size:15px; font-weight:700; letter-spacing:.04em; color:var(--ink);}
-  .sc-sub{margin:4px 0 0; font-size:12px; color:var(--muted); line-height:1.7;}
-  .tri-badge{flex:none; display:inline-flex; align-items:center; height:24px; padding:0 10px; border-radius:99px; font-size:11.5px; font-weight:600; letter-spacing:.06em; background:#F0EDE7; color:var(--muted); white-space:nowrap;}
-  .tri-badge.is-partial{background:var(--red-soft); color:var(--red-deep);}
-  .tri-badge.is-done{background:var(--red); color:#fff;}
-  .sync-badge{flex:none; display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:99px; font-size:11.5px; font-weight:600; letter-spacing:.04em; background:#F0EDE7; color:var(--muted); white-space:nowrap;}
-  .sync-badge::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--faint);}
-  .sync-badge.is-on{background:var(--green-soft); color:var(--green);}
-  .sync-badge.is-on::before{background:var(--green);}
-  .tri-video{display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#FDFCFA; min-width:0;}
-  .tri-video[hidden]{display:none;}
-  .tri-video img{width:96px; height:54px; object-fit:cover; border-radius:8px; flex:none; background:#EFEBE4;}
-  .tri-video div{min-width:0;}
-  .tri-video b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:13px; color:var(--ink); font-weight:600; line-height:1.5;}
-  .tri-video span{display:block; margin-top:3px; font-size:11px; color:var(--faint); font-family:var(--font-num); letter-spacing:.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .tri-status{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
-  .tri-item{display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 8px 10px; border:1px solid var(--line); border-radius:12px; background:#FDFCFA; text-align:center; transition:border-color .2s ease, background-color .2s ease;}
-  .tri-item svg{width:22px; height:22px; stroke:var(--faint); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s ease, fill .2s ease;}
-  .tri-item b{font-size:12.5px; font-weight:600; color:var(--ink-2); letter-spacing:.06em;}
-  .tri-item em{font-style:normal; font-size:11px; color:var(--faint); font-family:var(--font-sans);}
-  .tri-item.is-done{border-color:rgba(200,50,43,.28); background:var(--red-soft);}
-  .tri-item.is-done svg{stroke:var(--red); fill:rgba(200,50,43,.16);}
-  .tri-item.is-done em{color:var(--red-deep); font-weight:600;}
-  .sc-actions{display:flex; gap:10px; flex-wrap:wrap;}
-  .toy-btn{appearance:none; border:0; min-height:40px; padding:0 18px; border-radius:99px; font-family:var(--font-sans); font-size:13px; font-weight:600; letter-spacing:.04em; cursor:pointer; transition:transform .15s ease, opacity .15s ease;}
-  .toy-btn:active{transform:scale(.97);}
-  .toy-btn:disabled{opacity:.45; cursor:not-allowed;}
-  .toy-btn-primary{background:var(--red); color:#fff; box-shadow:0 10px 22px -12px rgba(200,50,43,.7);}
-  .toy-btn-ghost{background:#fff; color:var(--ink-2); border:1px solid var(--line-strong);}
-  .sc-hint{margin:0; font-size:11.5px; color:var(--faint); line-height:1.7;}
-  .cloud-list{margin:0; display:flex; flex-direction:column;}
-  .cloud-list > div{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px dashed rgba(21,24,29,.13);}
-  .cloud-list > div:last-child{border-bottom:0;}
-  .cloud-list dt{font-size:12.5px; color:var(--muted);}
-  .cloud-list dd{margin:0; font-size:13px; font-weight:600; color:var(--ink); font-family:var(--font-num); letter-spacing:.02em; text-align:right;}
-  .toy-toast{position:fixed; left:50%; bottom:calc(28px + var(--safe-bottom)); transform:translate(-50%, 16px); z-index:99; max-width:86vw; padding:10px 18px; border-radius:99px; background:rgba(21,24,29,.9); color:#fff; font-size:12.5px; letter-spacing:.03em; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; text-align:center;}
-  .toy-toast.is-show{opacity:1; transform:translate(-50%, 0);}
-  @media (max-width:1000px){
-    .support-grid{grid-template-columns:1fr;}
-  }
-  @media (max-width:560px){
-    .support-card{padding:18px 16px 16px;}
-    .tri-video img{width:84px; height:47px;}
-    .tri-video span{white-space:normal;}
-  }
-
   /* ---------- responsive ---------- */
   @media (max-width:1180px){
     .board{grid-template-columns:1fr;}
@@ -706,26 +638,11 @@ else{W.addEventListener("load",arm,false);}
 <body>
 <div class="page" id="app">
 
-  <!-- ============ Masthead ============ -->
-  <header class="masthead reveal">
-    <div class="mast-brand">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-cn">龙队研究</span>
-      <span class="brand-slash">/</span>
-      <span class="brand-en">LONGTUAN&nbsp;·&nbsp;DAILY&nbsp;TRACKER</span>
-    </div>
-    <div class="mast-meta">
-      <span>第<b id="mastCount">—</b>期</span><i></i>
-      <span>数据截至<b id="mastDate">—</b></span><i></i>
-      <span>日更</span>
-    </div>
-  </header>
-
   <!-- ============ Hero ============ -->
   <section class="hero reveal" aria-label="最新读数">
     <div class="hero-left">
       <div class="eyebrow"><i></i>沪深300ETF 穿透率 · 汇金+社保口径</div>
-      <h1 class="hero-title">龙队持仓跟踪</h1>
+      <h1 class="hero-title">知行龙队持仓跟踪</h1>
       <p class="hero-desc">追踪汇金与社保通过直接持股及 ETF 间接持有，在沪深300指数调整市值中的占比变化。</p>
 
       <div class="hero-number-row">
@@ -979,62 +896,11 @@ else{W.addEventListener("load",arm,false);}
     </div>
   </section>
 
-  <!-- ============ Toy 三连 & 云存档 ============ -->
-  <section class="section reveal" id="support" aria-label="三连支持与云端偏好">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-idx">04</span>
-        <h2 class="sec-title">三连支持 · 云端偏好</h2>
-        <span class="sec-sub">三连帮作者把日更做下去 · 查看偏好随 B站账号云端保存</span>
-      </div>
-    </div>
-    <div class="support-grid">
-      <div class="support-card card">
-        <div class="sc-head">
-          <div>
-            <h3>给作者一个三连</h3>
-            <p class="sc-sub">给作者的最新视频点赞、投币、收藏；三连后回到本页会自动刷新状态。</p>
-          </div>
-          <span class="tri-badge" id="triBadge">检测中…</span>
-        </div>
-        <div class="tri-video" id="triVideo" hidden>
-          <img id="triCover" alt="最新视频封面" loading="lazy">
-          <div><b id="triTitle"></b><span id="triMeta"></span></div>
-        </div>
-        <div class="tri-status" role="group" aria-label="三连状态">
-          <div class="tri-item" id="triLike"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10M3 10h4v10H3zM7 10l4-7a2 2 0 0 1 3 1.8V9h5.3a2 2 0 0 1 2 2.4l-1.2 6A2 2 0 0 1 18.1 19H7"/></svg><b>点赞</b><em>—</em></div>
-          <div class="tri-item" id="triCoin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 8.5h6M9 11.5h6M12 8.5v8"/></svg><b>投币</b><em>—</em></div>
-          <div class="tri-item" id="triFav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><b>收藏</b><em>—</em></div>
-        </div>
-        <div class="sc-actions">
-          <button type="button" class="toy-btn toy-btn-primary" id="triGo" disabled>去 B站 视频页三连</button>
-          <button type="button" class="toy-btn toy-btn-ghost" id="triRefresh">刷新三连状态</button>
-        </div>
-        <p class="sc-hint" id="triHint">正在读取作者的最新视频…</p>
-      </div>
-      <div class="support-card card">
-        <div class="sc-head">
-          <div>
-            <h3>云端偏好</h3>
-            <p class="sc-sub">统计周期、图例开关与访问次数，登录 B站账号后跨设备同步。</p>
-          </div>
-          <span class="sync-badge" id="cloudState">读取中</span>
-        </div>
-        <dl class="cloud-list">
-          <div><dt>当前统计周期</dt><dd id="cloudPeriod">全部</dd></div>
-          <div><dt>显示序列</dt><dd id="cloudSeries">穿透率 + 沪深300</dd></div>
-          <div><dt>累计访问</dt><dd id="cloudVisits">第 1 次</dd></div>
-        </dl>
-        <p class="sc-hint" id="cloudHint">正在读取云端偏好…</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ Colophon ============ -->
   <footer class="colophon reveal">
-    <div class="col-left"><span class="col-mark" aria-hidden="true"></span>龙队持仓跟踪 · <b>v1.2</b> · <b id="colVerDate">—</b></div>
+    <div class="col-left"><span class="col-mark" aria-hidden="true"></span>知行龙队持仓跟踪 · <b>v1.3</b> · <b id="colVerDate">—</b></div>
     <div class="col-mid">数据更新于 <b id="colUpdated">—</b> · 共 <b id="colCount">—</b> 个观测点 · 口径 <b>中证指数调整市值</b></div>
-    <div class="col-right">份额 tushare · 净值 tushare · 指数 东财日线 · Toy 云存档</div>
+    <div class="col-right">指数 / ETF规模 东方财富（腾讯备源）· 口径 中证指数调整市值</div>
   </footer>
   <div class="toy-toast" id="toyToast" role="status" aria-live="polite"></div>
 </div>
@@ -1178,8 +1044,6 @@ else{W.addEventListener("load",arm,false);}
     var cumRel = (latest.theta / aFirst.theta - 1) * 100;
 
     // masthead
-    $('mastCount').textContent = N;
-    $('mastDate').textContent = latest.date;
 
     // hero deltas
     $('dThetaVal').textContent = signed(dT, 2) + 'pp';
@@ -1323,7 +1187,7 @@ else{W.addEventListener("load",arm,false);}
     $('colUpdated').textContent = M.updated_at || latest.date;
     $('colCount').textContent = M.point_count || N;
     $('notesUpdated').textContent = M.updated_at || latest.date;
-    document.title = (M.name || '龙队持仓跟踪') + ' · ' + latest.theta.toFixed(2) + '% · ' + latest.date;
+    document.title = (M.name || '知行龙队持仓跟踪') + ' · ' + latest.theta.toFixed(2) + '% · ' + latest.date;
   }
 
   /* ================================================================
@@ -1908,11 +1772,9 @@ else{W.addEventListener("load",arm,false);}
   });
 
   /* ============================================================
-     Toy 平台层：安全区 / 云存储偏好 / 三连（window.toy）
+     偏好记忆层：安全区 / 本地偏好（周期、图例开关）
      - 环境缺失（普通浏览器 / 本地直开）时全部安全降级
-     - 云存储使用 ToyAdapter 的 loadJson / saveJson（自带 307044 指数退避）
-     - 三连：getAuthorVideoRange 取作者最新视频 → getVideoUserActions 读状态 → navigate 跳视频页
-     ============================================================ */
+      ============================================================ */
   var TOY_READY = !!(window.ToyAdapter && ToyAdapter.hasToy && ToyAdapter.hasToy());
   var PREF_KEY = 'ld_pref_v1';
   var PERIOD_LABEL = { '1m': '近1月', '3m': '近3月', '6m': '近6月', '1y': '近1年', 'all': '全部' };
@@ -2080,173 +1942,12 @@ else{W.addEventListener("load",arm,false);}
     });
   }
 
-  /* ---------- 三连（点赞 / 投币 / 收藏） ---------- */
-  var triState = { video: null, loaded: false, loading: false, lastCheck: 0, actions: null, err: '', wasAll: false };
-
-  function triSetHint(msg){ var el = $('triHint'); if (el) el.textContent = msg; }
-  function triSetChip(id, done, text){
-    var el = $(id); if (!el) return;
-    var em = el.querySelector('em');
-    el.classList.toggle('is-done', !!done);
-    if (em) em.textContent = text;
-  }
-  function renderTri(){
-    var badge = $('triBadge'), go = $('triGo'), refresh = $('triRefresh'), box = $('triVideo');
-    if (!badge) return;
-    var canUse = TOY_READY && !!window.toy;
-    badge.classList.remove('is-done', 'is-partial');
-
-    if (box){
-      if (triState.video){
-        box.hidden = false;
-        var cover = $('triCover');
-        if (cover && triState.video.cover && cover.getAttribute('src') !== triState.video.cover) cover.src = triState.video.cover;
-        $('triTitle').textContent = triState.video.title || '作者最新视频';
-        $('triMeta').textContent = fmtUnix(triState.video.publishTime) + ' · ' + triState.video.bvid + (triState.video.stat ? (' · 播放 ' + fmtCount(triState.video.stat.view)) : '');
-      } else {
-        box.hidden = true;
-      }
-    }
-    if (go) go.disabled = !(canUse && triState.video && !triState.loading);
-    if (refresh) refresh.disabled = !canUse || triState.loading;
-
-    if (!canUse){
-      triSetChip('triLike', false, '—'); triSetChip('triCoin', false, '—'); triSetChip('triFav', false, '—');
-      badge.textContent = '仅 B站 App';
-      triSetHint(triState.err || '在 B站 App 内打开本 Toy，可查看作者最新视频并读取三连状态。');
-      return;
-    }
-    if (triState.loading){
-      badge.textContent = '检测中…';
-      triSetHint('正在读取作者视频与三连状态…');
-      return;
-    }
-    if (!triState.video){
-      triSetChip('triLike', false, '—'); triSetChip('triCoin', false, '—'); triSetChip('triFav', false, '—');
-      badge.textContent = '暂无视频';
-      triSetHint(triState.err || '作者近一年暂无可三连的公开视频。');
-      return;
-    }
-    if (!triState.actions){
-      triSetChip('triLike', false, '—'); triSetChip('triCoin', false, '—'); triSetChip('triFav', false, '—');
-      badge.textContent = '待检测';
-      triSetHint(triState.err || '尚未读取到三连状态，点「刷新三连状态」重试。');
-      return;
-    }
-    var a = triState.actions;
-    var done = (a.liked ? 1 : 0) + (a.coinCount > 0 ? 1 : 0) + (a.favorited ? 1 : 0);
-    triSetChip('triLike', a.liked, a.liked ? '已点赞' : '未点赞');
-    triSetChip('triCoin', a.coinCount > 0, a.coinCount > 0 ? ('已投币 ×' + a.coinCount) : '未投币');
-    triSetChip('triFav', a.favorited, a.favorited ? '已收藏' : '未收藏');
-    if (done === 3){
-      badge.textContent = '三连已达成'; badge.classList.add('is-done');
-      triSetHint('已三连，感谢支持！你的支持会让「龙队持仓跟踪」继续日更。');
-    } else if (done > 0){
-      badge.textContent = '已支持 ' + done + '/3'; badge.classList.add('is-partial');
-      triSetHint('已点亮 ' + done + ' 项，再补齐其余项就是三连。跳转视频页操作后回到本页会自动刷新。');
-    } else {
-      badge.textContent = '未三连';
-      triSetHint('点「去 B站 视频页三连」给最新视频点赞、投币、收藏；回到本页会自动刷新状态。');
-    }
-  }
-
-  function checkTriple(manual){
-    if (!TOY_READY || !window.toy) { renderTri(); return Promise.resolve(); }
-    if (!triState.video){ renderTri(); return Promise.resolve(); }
-    if (triState.loading) return Promise.resolve();
-    var now = Date.now();
-    if (!manual && now - triState.lastCheck < 8000) return Promise.resolve(); // 防抖：8 秒内不重复查询
-    triState.loading = true; triState.err = '';
-    renderTri();
-    var bvid = triState.video.bvid;
-    return Promise.resolve()
-      .then(function(){ return withTimeout(window.toy.getVideoUserActions({ videos: [{ bvid: bvid }] }), 10000); })
-      .then(function(res){
-        triState.loading = false; triState.loaded = true; triState.lastCheck = Date.now();
-        if (res && res.status === 'unsupported'){
-          triState.actions = null; triState.err = '当前环境不支持读取三连状态，请在 B站 App 内打开。';
-          renderTri(); return;
-        }
-        var item = res && res.items && res.items[0];
-        if (item && item.status === 'ok'){
-          triState.actions = { liked: !!item.liked, coinCount: item.coinCount || 0, favorited: !!item.favorited };
-          triState.err = '';
-          var all = triState.actions.liked && triState.actions.coinCount > 0 && triState.actions.favorited;
-          if (all && !triState.wasAll) showToast('三连达成，感谢支持！');
-          triState.wasAll = all;
-        } else {
-          triState.actions = null;
-          triState.err = '未读取到三连状态（可能未登录 B站 账号），登录后再点「刷新三连状态」。';
-        }
-        renderTri();
-      })
-      .catch(function(err){
-        triState.loading = false; triState.lastCheck = Date.now(); triState.actions = null; triState.err = toyErrText(err);
-        renderTri();
-      });
-  }
-
-  function loadAuthorVideo(force){
-    if (!TOY_READY || !window.toy){
-      triState.err = '在 B站 App 内打开本 Toy，可查看作者最新视频并读取三连状态。';
-      renderTri();
-      return Promise.resolve();
-    }
-    if (triState.loading) return Promise.resolve();
-    if (!force && triState.loaded && triState.video) return checkTriple(false);
-    triState.loading = true; triState.err = '';
-    renderTri();
-    return Promise.resolve()
-      .then(function(){ return withTimeout(window.toy.getAuthorVideoRange(), 10000); }) // 默认最近一年，按发布时间正序
-      .then(function(res){
-        var items = (res && Array.isArray(res.items)) ? res.items : [];
-        triState.video = items.length ? items[items.length - 1] : null; // 最新一条
-        triState.loaded = true; triState.loading = false;
-        renderTri();
-        if (triState.video) return checkTriple(false);
-      })
-      .catch(function(err){
-        triState.loading = false; triState.loaded = true; triState.err = toyErrText(err);
-        renderTri();
-      });
-  }
-
   function initToyLayer(){
-    // 安全区：App 内读 safeArea 写入 --toy-safe-*，Web 回落到 env()
+    // 安全区：读取 safe-area 写入 --toy-safe-*（桌面为 0）
     if (window.ToyAdapter && ToyAdapter.initSafeArea){
       ToyAdapter.initSafeArea({ target: document.documentElement, onChange: function(){ onResize(); } });
     }
-
-    var go = $('triGo'), refresh = $('triRefresh');
-    if (go){
-      go.addEventListener('click', function(){
-        if (!window.toy || !triState.video) return;
-        var bvid = triState.video.bvid;
-        Promise.resolve()
-          .then(function(){ return (typeof window.toy.isSupport === 'function') ? window.toy.isSupport('navigate.video') : true; })
-          .then(function(ok){
-            if (!ok) throw { type: 'unsupported' };
-            return withTimeout(window.toy.navigate({ type: 'video', id: bvid }), 8000);
-          })
-          .catch(function(err){ showToast(toyErrText(err) || '跳转失败，请稍后再试'); });
-      });
-    }
-    if (refresh){
-      refresh.addEventListener('click', function(){
-        if (!TOY_READY){ triState.err = '在 B站 App 内打开本 Toy 可读取三连状态。'; renderTri(); return; }
-        if (triState.video) checkTriple(true); else loadAuthorVideo(true);
-      });
-    }
-    // 从视频页回到本页（切回前台）时自动复查三连状态
-    document.addEventListener('visibilitychange', function(){
-      if (!document.hidden && TOY_READY && triState.video) checkTriple(false);
-    });
-    window.addEventListener('focus', function(){
-      if (TOY_READY && triState.video) checkTriple(false);
-    });
-
-    initPrefs();
-    loadAuthorVideo(false);
+    initPrefs(); // 周期 / 图例开关记忆在本机浏览器
   }
 
   /* ---------------- resize & loop ---------------- */
