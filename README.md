@@ -61,7 +61,7 @@ python scripts/update_data.py     # 更新数据（东方财富主源 + 腾讯�
 **方式二：独立使用（任何电脑）**
 
 ```bash
-git clone https://github.com/<你的用户名>/longdui-holdings-tracker.git
+git clone https://github.com/shawnyang999/longdui-holdings-tracker.git
 cd longdui-holdings-tracker
 python scripts/update_data.py
 # 浏览器打开 web/snapshot.html
